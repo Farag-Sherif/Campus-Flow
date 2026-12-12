@@ -1,0 +1,273 @@
+{
+  "courses": [
+    {
+      "id": "2",
+      "name": "Database",
+      "code": "CS202",
+      "instructor": "Dr. Sara",
+      "description": "Relational database design, SQL queries, normalization and transactions."
+    },
+    {
+      "id": "3",
+      "name": "Algorithms",
+      "code": "CS305",
+      "instructor": "Dr. Mohamed",
+      "description": "Sorting, graph algorithms, dynamic programming and complexity analysis."
+    },
+    {
+      "id": "4",
+      "name": "UI/UX Design",
+      "code": "CS210",
+      "instructor": "Dr. Laila",
+      "description": "Design systems, wireframing, prototyping and user research fundamentals."
+    },
+    {
+      "id": "5",
+      "name": "Data Structures",
+      "code": "CS204",
+      "instructor": "Dr. Khaled",
+      "description": "Lists, trees, heaps, hash tables and their applications."
+    },
+    {
+      "id": "6",
+      "name": "Operating Systems",
+      "code": "CS310",
+      "instructor": "Dr. Nour",
+      "description": "Processes, threads, scheduling, memory management and file systems."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "2",
+      "title": "SQL Joins Assignment",
+      "description": "Solve the 10 exercises on INNER, LEFT and RIGHT joins from chapter 6.",
+      "courseId": "2",
+      "dueDate": "2026-12-13",
+      "priority": "Medium",
+      "status": "To Do",
+      "createdAt": "2026-11-22T08:30:00.000Z",
+      "updatedAt": "2026-12-08T14:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Graph Traversal Homework",
+      "description": "Implement BFS and DFS from scratch and analyze their complexity.",
+      "courseId": "3",
+      "dueDate": "2026-12-15",
+      "priority": "High",
+      "status": "To Do",
+      "createdAt": "2026-11-25T11:00:00.000Z",
+      "updatedAt": "2026-12-09T16:45:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Design System Mockups",
+      "description": "Deliver the color palette, typography scale and button variants in Figma.",
+      "courseId": "4",
+      "dueDate": "2026-12-18",
+      "priority": "Medium",
+      "status": "In Progress",
+      "createdAt": "2026-11-26T09:00:00.000Z",
+      "updatedAt": "2026-12-11T08:20:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "Binary Tree Lab Report",
+      "description": "Write the report for the BST lab including test cases and screenshots.",
+      "courseId": "5",
+      "dueDate": "2026-12-20",
+      "priority": "Low",
+      "status": "To Do",
+      "createdAt": "2026-11-28T13:00:00.000Z",
+      "updatedAt": "2026-11-30T10:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "title": "Scheduling Algorithms Essay",
+      "description": "Compare FCFS, SJF and Round Robin with examples and diagrams.",
+      "courseId": "6",
+      "dueDate": "2026-12-22",
+      "priority": "Medium",
+      "status": "To Do",
+      "createdAt": "2026-11-29T15:30:00.000Z",
+      "updatedAt": "2026-12-01T12:10:00.000Z"
+    },
+    {
+      "id": "8",
+      "title": "ER Diagram Project",
+      "description": "Design the ER diagram for the university registration system.",
+      "courseId": "2",
+      "dueDate": "2026-12-16",
+      "priority": "High",
+      "status": "In Progress",
+      "createdAt": "2026-12-02T10:20:00.000Z",
+      "updatedAt": "2026-12-10T11:05:00.000Z"
+    },
+    {
+      "id": "9",
+      "title": "Dynamic Programming Sheet",
+      "description": "Solve the LCS and knapsack problems from the practice sheet.",
+      "courseId": "3",
+      "dueDate": "2026-12-24",
+      "priority": "Medium",
+      "status": "To Do",
+      "createdAt": "2026-12-03T08:00:00.000Z",
+      "updatedAt": "2026-12-03T08:00:00.000Z"
+    },
+    {
+      "id": "10",
+      "title": "Usability Testing Session",
+      "description": "Run 5 usability tests on the app prototype and document findings.",
+      "courseId": "4",
+      "dueDate": "2026-12-27",
+      "priority": "Low",
+      "status": "To Do",
+      "createdAt": "2026-12-04T14:40:00.000Z",
+      "updatedAt": "2026-12-04T14:40:00.000Z"
+    },
+    {
+      "id": "11",
+      "title": "Hash Table Implementation",
+      "description": "Implement a hash table with collision handling in JavaScript.",
+      "courseId": "5",
+      "dueDate": "2026-12-19",
+      "priority": "Medium",
+      "status": "Completed",
+      "createdAt": "2026-11-15T09:10:00.000Z",
+      "updatedAt": "2026-12-05T17:25:00.000Z"
+    },
+    {
+      "id": "12",
+      "title": "Threads vs Processes Summary",
+      "description": "Write a one-page summary comparing threads and processes.",
+      "courseId": "6",
+      "dueDate": "2026-12-12",
+      "priority": "Low",
+      "status": "Completed",
+      "createdAt": "2026-11-16T12:00:00.000Z",
+      "updatedAt": "2026-12-09T09:40:00.000Z"
+    },
+    {
+      "id": "14",
+      "title": "Normalization Exercise",
+      "description": "Normalize the given relation up to 3NF and explain each step.",
+      "courseId": "2",
+      "dueDate": "2026-12-05",
+      "priority": "High",
+      "status": "Completed",
+      "createdAt": "2026-11-12T08:45:00.000Z",
+      "updatedAt": "2026-12-04T13:50:00.000Z"
+    },
+    {
+      "id": "15",
+      "title": "Sorting Algorithms Comparison",
+      "description": "Benchmark bubble, merge and quick sort on random arrays.",
+      "courseId": "3",
+      "dueDate": "2026-12-03",
+      "priority": "Medium",
+      "status": "Completed",
+      "createdAt": "2026-11-14T16:00:00.000Z",
+      "updatedAt": "2026-12-02T15:30:00.000Z"
+    },
+    {
+      "id": "16",
+      "title": "Wireframe for Mobile App",
+      "description": "Create low-fidelity wireframes for the 5 main screens.",
+      "courseId": "4",
+      "dueDate": "2026-12-01",
+      "priority": "Low",
+      "status": "Completed",
+      "createdAt": "2026-11-08T11:30:00.000Z",
+      "updatedAt": "2026-11-30T18:00:00.000Z"
+    },
+    {
+      "id": "17",
+      "title": "Linked List Practice",
+      "description": "Implement singly and doubly linked lists with unit tests.",
+      "courseId": "5",
+      "dueDate": "2026-12-30",
+      "priority": "Low",
+      "status": "To Do",
+      "createdAt": "2026-12-05T09:00:00.000Z",
+      "updatedAt": "2026-12-05T09:00:00.000Z"
+    },
+    {
+      "id": "18",
+      "title": "Deadlock Case Study",
+      "description": "Research a real deadlock incident and present prevention strategies.",
+      "courseId": "6",
+      "dueDate": "2027-01-05",
+      "priority": "Medium",
+      "status": "To Do",
+      "createdAt": "2026-12-06T10:15:00.000Z",
+      "updatedAt": "2026-12-06T10:15:00.000Z"
+    },
+    {
+      "id": "20",
+      "title": "Indexing Report",
+      "description": "Explain clustered vs non-clustered indexes with examples.",
+      "courseId": "2",
+      "dueDate": "2026-12-29",
+      "priority": "Low",
+      "status": "To Do",
+      "createdAt": "2026-12-07T13:40:00.000Z",
+      "updatedAt": "2026-12-08T09:05:00.000Z"
+    },
+    {
+      "id": "21",
+      "title": "Recursion Worksheet",
+      "description": "Solve 8 recursion problems: factorial, fibonacci, towers of hanoi...",
+      "courseId": "3",
+      "dueDate": "2026-12-17",
+      "priority": "Low",
+      "status": "Completed",
+      "createdAt": "2026-11-18T07:50:00.000Z",
+      "updatedAt": "2026-12-10T14:55:00.000Z"
+    },
+    {
+      "id": "22",
+      "title": "Color Theory Presentation",
+      "description": "Prepare a 10-slide presentation on color theory in digital products.",
+      "courseId": "4",
+      "dueDate": "2026-12-26",
+      "priority": "Medium",
+      "status": "In Progress",
+      "createdAt": "2026-12-08T15:10:00.000Z",
+      "updatedAt": "2026-12-11T07:45:00.000Z"
+    },
+    {
+      "id": "23",
+      "title": "Queue Simulation Lab",
+      "description": "Simulate a printer queue and calculate average waiting time.",
+      "courseId": "5",
+      "dueDate": "2027-01-08",
+      "priority": "Medium",
+      "status": "To Do",
+      "createdAt": "2026-12-09T09:25:00.000Z",
+      "updatedAt": "2026-12-09T09:25:00.000Z"
+    },
+    {
+      "id": "24",
+      "title": "Shell Scripting Basics",
+      "description": "Write 5 bash scripts for file management and process monitoring.",
+      "courseId": "6",
+      "dueDate": "2026-12-23",
+      "priority": "High",
+      "status": "To Do",
+      "createdAt": "2026-12-10T11:00:00.000Z",
+      "updatedAt": "2026-12-11T16:20:00.000Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "farag sherif",
+      "email": "student@campusflow.edu",
+      "password": "password123",
+      "university": " El Menoufia University — Faculty of Computers & Information",
+      "major": "Computer Science",
+      "year": "Junior (Year 4)",
+      "avatar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSQcn26ocRMNT-s_JC0Pe6hcnJMFj4pKpRy2cFpbulRQ&s=10"
+    }
+  ]
+}
