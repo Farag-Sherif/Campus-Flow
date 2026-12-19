@@ -5,7 +5,11 @@ import {
   PencilSimple,
   Trash,
   BookOpen,
+  CheckCircle,
 } from "@phosphor-icons/react";
+import Select from "../common/Select";
+
+const statusOptions = ["To Do", "In Progress", "Completed"];
 
 const statusBadge = {
   "To Do": "todo",
@@ -36,10 +40,12 @@ export default function TaskCard({
   compact = false,
 }) {
   const formattedDate = formatDate(task.dueDate);
+  const statusKey = statusBadge[task.status] || "todo";
+  const isCompleted = task.status === "Completed";
 
   return (
     <div
-      className={`task-card${compact ? " task-card-compact" : ""}`}
+      className={`task-card task-card--${statusKey}${compact ? " task-card-compact" : ""}`}
       style={compact ? { padding: 14, gap: 8 } : undefined}
     >
       <div className="card-top">
@@ -76,6 +82,7 @@ export default function TaskCard({
       {!compact && (
         <div className="card-top">
           <span className={`badge ${statusBadge[task.status] || "todo"}`}>
+            {isCompleted && <CheckCircle size={13} weight="fill" />}
             {task.status}
           </span>
         </div>
@@ -89,17 +96,14 @@ export default function TaskCard({
             </button>
           </Link>
         )}
-        <select
+        <Select
           value={task.status}
-          onChange={(e) => onStatusChange(task.id, e.target.value)}
-          className="input"
-          aria-label="Task status"
-          style={{ padding: "5px 10px", borderRadius: 8, fontSize: "0.82rem" }}
-        >
-          <option>To Do</option>
-          <option>In Progress</option>
-          <option>Completed</option>
-        </select>
+          onChange={(nextStatus) => onStatusChange(task.id, nextStatus)}
+          options={statusOptions}
+          ariaLabel="Task status"
+          size="sm"
+          style={{ minWidth: 122 }}
+        />
         {onEdit && (
           <button
             type="button"
