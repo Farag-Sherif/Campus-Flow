@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { List, Moon, Sun } from "@phosphor-icons/react";
 import { useTheme } from "../../context/ThemeContext";
-import { useAuth } from "../../context/AuthContext";
+import { useProfile } from "../../hooks";
 
 const titles = {
   "/": "Dashboard",
@@ -24,7 +24,7 @@ function getInitials(name) {
 export default function Navbar({ onMenuToggle }) {
   const { pathname } = useLocation();
   const { theme, toggleTheme } = useTheme();
-  const { user } = useAuth();
+  const { profile } = useProfile();
 
   const title =
     titles[pathname] ||
@@ -61,13 +61,13 @@ export default function Navbar({ onMenuToggle }) {
 
         <Link to="/profile" className="navbar-user-pill">
           <span className="user-avatar-sm">
-            {user?.avatar ? (
-              <img src={user.avatar} alt={user.name} />
+            {profile?.avatar ? (
+              <img src={profile.avatar} alt={profile.name} />
             ) : (
-              <span>{getInitials(user?.name)}</span>
+              <span>{getInitials(profile?.name)}</span>
             )}
           </span>
-          <span className="nav-label">{user?.name || "Profile"}</span>
+          <span className="nav-label">{profile?.name || "Profile"}</span>
         </Link>
       </div>
     </header>
