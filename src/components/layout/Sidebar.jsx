@@ -1,15 +1,14 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import {
   Books,
   CheckSquare,
   Gear,
   GraduationCap,
-  SignOut,
   SquaresFour,
   UserCircle,
   X,
 } from "@phosphor-icons/react";
-import { useAuth } from "../../context/AuthContext";
+import { useProfile } from "../../hooks";
 
 const links = [
   { to: "/", label: "Dashboard", Icon: SquaresFour, end: true },
@@ -30,14 +29,7 @@ function getInitials(name) {
 }
 
 export default function Sidebar({ isOpen = false, onClose }) {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-    onClose?.();
-    navigate("/login", { replace: true });
-  };
+  const { profile } = useProfile();
 
   return (
     <aside className={`sidebar${isOpen ? " open" : ""}`}>
@@ -74,30 +66,21 @@ export default function Sidebar({ isOpen = false, onClose }) {
       <div className="sidebar-footer">
         <div className="sidebar-user-card">
           <div className="user-avatar-sm">
-            {user?.avatar ? (
-              <img src={user.avatar} alt={user.name} />
+            {profile?.avatar ? (
+              <img src={profile.avatar} alt={profile.name} />
             ) : (
-              <span>{getInitials(user?.name)}</span>
+              <span>{getInitials(profile?.name)}</span>
             )}
           </div>
           <div className="sidebar-user-meta">
             <span className="sidebar-user-name">
-              {user?.name || "Student"}
+              {profile?.name || "Student"}
             </span>
             <span className="sidebar-user-sub">
-              {user?.major || user?.email || "Campus Flow"}
+              {profile?.major || profile?.email || "Campus Flow"}
             </span>
           </div>
         </div>
-        <button
-          type="button"
-          className="sidebar-logout-btn"
-          onClick={handleLogout}
-          title="Sign out"
-        >
-          <SignOut size={17} />
-          <span className="nav-label">Sign Out</span>
-        </button>
       </div>
     </aside>
   );

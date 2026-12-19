@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import Modal from "../common/Modal";
+import Select from "../common/Select";
 
 const empty = {
   title: "",
@@ -9,6 +10,9 @@ const empty = {
   priority: "Medium",
   status: "To Do",
 };
+
+const priorityOptions = ["Low", "Medium", "High"];
+const statusOptions = ["To Do", "In Progress", "Completed"];
 
 function isValidDueDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -42,6 +46,12 @@ export default function TaskForm({ open, initial, courses, onSubmit, onClose }) 
   }, [open, initial]);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  const setVal = (key) => (value) => setForm((f) => ({ ...f, [key]: value }));
+
+  const courseOptions = courses.map((c) => ({
+    value: c.id,
+    label: `${c.name} (${c.code})`,
+  }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -65,7 +75,7 @@ export default function TaskForm({ open, initial, courses, onSubmit, onClose }) 
     try {
       await onSubmit(form);
       onClose();
-    } catch (err) {
+    } catch {
       setValidationError("Failed to save the task. Please try again.");
     } finally {
       setSaving(false);
@@ -96,14 +106,14 @@ export default function TaskForm({ open, initial, courses, onSubmit, onClose }) 
         </div>
         <div className="field">
           <label>Course</label>
-          <select value={form.courseId} onChange={set("courseId")}>
-            <option value="">Select a course...</option>
-            {courses.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name} ({c.code})
-              </option>
-            ))}
-          </select>
+          <Select
+            value={form.courseId}
+            onChange={setVal("courseId")}
+            options={courseOptions}
+            placeholder="Select a course..."
+            ariaLabel="Course"
+            style={{ width: "100%" }}
+          />
         </div>
         <div className="field">
           <label>Due Date</label>
@@ -117,19 +127,23 @@ export default function TaskForm({ open, initial, courses, onSubmit, onClose }) 
         </div>
         <div className="field">
           <label>Priority</label>
-          <select value={form.priority} onChange={set("priority")}>
-            <option>Low</option>
-            <option>Medium</option>
-            <option>High</option>
-          </select>
+          <Select
+            value={form.priority}
+            onChange={setVal("priority")}
+            options={priorityOptions}
+            ariaLabel="Priority"
+            style={{ width: "100%" }}
+          />
         </div>
         <div className="field">
           <label>Status</label>
-          <select value={form.status} onChange={set("status")}>
-            <option>To Do</option>
-            <option>In Progress</option>
-            <option>Completed</option>
-          </select>
+          <Select
+            value={form.status}
+            onChange={setVal("status")}
+            options={statusOptions}
+            ariaLabel="Status"
+            style={{ width: "100%" }}
+          />
         </div>
 
         {validationError && <div className="error-banner">{validationError}</div>}

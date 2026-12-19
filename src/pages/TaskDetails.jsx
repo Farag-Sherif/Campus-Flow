@@ -8,7 +8,10 @@ import TaskForm from "../components/tasks/TaskForm";
 import ConfirmDialog from "../components/common/ConfirmDialog";
 import Loader from "../components/common/Loader";
 import EmptyState from "../components/common/EmptyState";
+import Select from "../components/common/Select";
 import { usePageTitle } from "../hooks";
+
+const statusOptions = ["To Do", "In Progress", "Completed"];
 
 const fmtDate = (d) => {
   if (!d) return "—";
@@ -61,8 +64,7 @@ export default function TaskDetails() {
 
   const course = courses.find((c) => c.id === task.courseId);
 
-  const handleStatusChange = async (e) => {
-    const nextStatus = e.target.value;
+  const handleStatusChange = async (nextStatus) => {
     setActionError("");
     try {
       await updateStatus(task.id, nextStatus);
@@ -147,16 +149,13 @@ export default function TaskDetails() {
             <tr>
               <td>Status</td>
               <td>
-                <select
+                <Select
                   value={task.status}
                   onChange={handleStatusChange}
-                  className="input"
-                  style={{ width: 170 }}
-                >
-                  <option>To Do</option>
-                  <option>In Progress</option>
-                  <option>Completed</option>
-                </select>
+                  options={statusOptions}
+                  ariaLabel="Task status"
+                  style={{ width: 175 }}
+                />
               </td>
             </tr>
             <tr>
