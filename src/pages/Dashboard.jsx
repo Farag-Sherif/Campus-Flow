@@ -10,11 +10,10 @@ import {
   CalendarBlank,
   ClockCounterClockwise,
 } from "@phosphor-icons/react";
-import { useAuth } from "../context/AuthContext";
 import { useCourses } from "../context/CoursesContext";
 import { useTasks } from "../context/TasksContext";
 import Loader from "../components/common/Loader";
-import { usePageTitle } from "../hooks";
+import { usePageTitle, useProfile } from "../hooks";
 
 const fmtDate = (d) => {
   if (!d) return "No due date";
@@ -29,7 +28,7 @@ const fmtDate = (d) => {
 
 export default function Dashboard() {
   usePageTitle("Dashboard");
-  const { user } = useAuth();
+  const { profile } = useProfile();
   const { courses, loading: coursesLoading, error: coursesError } = useCourses();
   const { tasks, loading: tasksLoading, error: tasksError } = useTasks();
 
@@ -78,9 +77,9 @@ export default function Dashboard() {
   }
 
   const statusRows = [
-    { label: "To Do", value: stats["To Do"], color: "var(--text-muted)" },
-    { label: "In Progress", value: stats["In Progress"], color: "var(--warning)" },
-    { label: "Completed", value: stats["Completed"], color: "var(--success)" },
+    { label: "To Do", value: stats["To Do"], fillClass: "progress-fill--todo" },
+    { label: "In Progress", value: stats["In Progress"], fillClass: "progress-fill--progress" },
+    { label: "Completed", value: stats["Completed"], fillClass: "progress-fill--completed" },
   ];
 
   const completionPct = stats.totalTasks
@@ -91,7 +90,7 @@ export default function Dashboard() {
     <div>
       <div className="page-header">
         <div>
-          <h2>Welcome back, {user?.name || "Student"}</h2>
+          <h2>Welcome back, {profile?.name || "Student"}</h2>
           <p>Here is an overview of your courses, deadlines, and study progress.</p>
         </div>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -109,28 +108,28 @@ export default function Dashboard() {
       {/* 1. KPI Stat Cards */}
       <div className="stats-grid">
         <div className="stat-card">
-          <div className="stat-icon">
+          <div className="stat-icon stat-icon--purple">
             <Books size={22} weight="duotone" />
           </div>
           <div className="stat-value">{stats.totalCourses}</div>
           <div className="stat-label">Total Courses</div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon">
+          <div className="stat-icon stat-icon--cyan">
             <ListChecks size={22} weight="duotone" />
           </div>
           <div className="stat-value">{stats.totalTasks}</div>
           <div className="stat-label">Total Tasks</div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon">
+          <div className="stat-icon stat-icon--amber">
             <Clock size={22} weight="duotone" />
           </div>
           <div className="stat-value">{stats["In Progress"]}</div>
           <div className="stat-label">In Progress</div>
         </div>
         <div className="stat-card">
-          <div className="stat-icon">
+          <div className="stat-icon stat-icon--lavender">
             <CheckCircle size={22} weight="duotone" />
           </div>
           <div className="stat-value">{stats.Completed}</div>
@@ -150,10 +149,9 @@ export default function Dashboard() {
               <span className="p-label">{row.label}</span>
               <div className="progress-track">
                 <div
-                  className="progress-fill"
+                  className={`progress-fill ${row.fillClass}`}
                   style={{
                     width: `${stats.totalTasks ? (row.value / stats.totalTasks) * 100 : 0}%`,
-                    background: row.color,
                   }}
                 />
               </div>

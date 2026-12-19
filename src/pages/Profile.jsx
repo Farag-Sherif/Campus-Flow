@@ -1,8 +1,22 @@
-import { useState, useRef, useEffect } from "react";
-import { FloppyDisk, CheckCircle, GraduationCap, EnvelopeSimple } from "@phosphor-icons/react";
-import { useAuth } from "../context/AuthContext";
+import { useState, useRef, useEffect, useMemo } from "react";
+import {
+  FloppyDisk,
+  CheckCircle,
+  GraduationCap,
+  EnvelopeSimple,
+  Books,
+  ListChecks,
+  Trophy,
+  User,
+  Buildings,
+  Image as ImageIcon,
+  CalendarBlank,
+  Sparkle,
+} from "@phosphor-icons/react";
 import { useToast } from "../context/ToastContext";
-import { usePageTitle } from "../hooks";
+import { useCourses } from "../context/CoursesContext";
+import { useTasks } from "../context/TasksContext";
+import { usePageTitle, useProfile } from "../hooks";
 
 const getInitials = (name) => {
   if (!name) return "CF";
@@ -16,39 +30,27 @@ const getInitials = (name) => {
 
 export default function Profile() {
   usePageTitle("Profile");
-  const { user, updateProfile } = useAuth();
+  const { profile: storedProfile, updateProfile } = useProfile();
+  const { courses } = useCourses();
+  const { tasks } = useTasks();
   const { showToast } = useToast();
 
-  const [profile, setProfile] = useState({
-    name: user?.name || "",
-    email: user?.email || "",
-    university: user?.university || "",
-    major: user?.major || "",
-    year: user?.year || "",
-    avatar: user?.avatar || "",
-  });
-
+  const [profile, setProfile] = useState(storedProfile);
   const [saved, setSaved] = useState(false);
   const [imgError, setImgError] = useState(false);
   const nameRef = useRef(null);
 
   useEffect(() => {
-    nameRef.current?.focus();
-  }, []);
+    setProfile(storedProfile);
+    setImgError(false);
+  }, [storedProfile]);
 
-  useEffect(() => {
-    if (user) {
-      setProfile({
-        name: user.name || "",
-        email: user.email || "",
-        university: user.university || "",
-        major: user.major || "",
-        year: user.year || "",
-        avatar: user.avatar || "",
-      });
-      setImgError(false);
-    }
-  }, [user]);
+  const stats = useMemo(() => {
+    const completed = tasks.filter((t) => t.status === "Completed").length;
+    const total = tasks.length;
+    const pct = total ? Math.round((completed / total) * 100) : 0;
+    return { courses: courses.length, total, completed, pct };
+  }, [courses, tasks]);
 
   const set = (key) => (e) => {
     setSaved(false);
@@ -61,159 +63,230 @@ export default function Profile() {
     updateProfile(profile);
     setSaved(true);
     showToast("Profile updated successfully", "success");
-    setTimeout(() => setSaved(false), 2500);
+    setTimeout(() => setSaved(false), 2600);
   };
 
   const showAvatarImg = Boolean(profile.avatar?.trim()) && !imgError;
 
   return (
-    <div style={{ maxWidth: 680 }}>
+    <div className="profile-page">
       <div className="page-header">
         <div>
           <h2>My Profile</h2>
-          <p>Manage your academic profile and personal details.</p>
+          <p>Manage your academic identity and personal workspace details.</p>
         </div>
       </div>
 
-      {/* Profile Header Card */}
-      <div
-        className="card"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 18,
-          marginBottom: 20,
-          flexWrap: "wrap",
-        }}
-      >
-        {showAvatarImg ? (
-          <img
-            src={profile.avatar}
-            alt={profile.name || "User avatar"}
-            onError={() => setImgError(true)}
-            style={{
-              width: 72,
-              height: 72,
-              borderRadius: "50%",
-              objectFit: "cover",
-              border: "2px solid var(--border)",
-            }}
-          />
-        ) : (
-          <div
-            aria-label="User initials"
-            style={{
-              width: 72,
-              height: 72,
-              borderRadius: "50%",
-              background: "var(--primary-soft)",
-              color: "var(--primary)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "1.4rem",
-              fontWeight: 700,
-              flexShrink: 0,
-            }}
-          >
-            {getInitials(profile.name)}
+      <div className="profile-grid">
+        {/* Left Identity Column */}
+        <aside className="card profile-identity-card">
+          <div className="profile-cover" aria-hidden="true">
+            <span className="profile-cover-badge">
+              <Sparkle size={13} weight="fill" />
+              Student
+            </span>
           </div>
-        )}
 
-        <div style={{ minWidth: 0 }}>
-          <h3 style={{ margin: "0 0 4px" }}>{profile.name || "Student"}</h3>
-          <div className="card-sub" style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <EnvelopeSimple size={15} weight="duotone" />
-            <span>{profile.email || "No email set"}</span>
-          </div>
-          {(profile.university || profile.major || profile.year) && (
-            <div className="card-sub" style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 4 }}>
-              <GraduationCap size={15} weight="duotone" />
-              <span>
-                {[profile.major, profile.year, profile.university].filter(Boolean).join(" • ")}
-              </span>
+          <div className="profile-identity-body">
+            <div className="profile-avatar-wrap">
+              {showAvatarImg ? (
+                <img
+                  src={profile.avatar}
+                  alt={profile.name || "User avatar"}
+                  className="profile-avatar-img"
+                  onError={() => setImgError(true)}
+                />
+              ) : (
+                <div className="profile-avatar-fallback" aria-label="User initials">
+                  {getInitials(profile.name)}
+                </div>
+              )}
+              <span className="profile-status-dot" title="Active" />
             </div>
-          )}
-        </div>
-      </div>
 
-      {/* Edit Form */}
-      <div className="card">
-        <form onSubmit={handleSave}>
-          <div className="grid-2">
-            <div className="field">
-              <label>Full Name</label>
-              <input ref={nameRef} className="input" value={profile.name} onChange={set("name")} required />
+            <h3 className="profile-name">{profile.name || "Student"}</h3>
+
+            <div className="profile-email">
+              <EnvelopeSimple size={15} weight="duotone" />
+              <span>{profile.email || "No email added yet"}</span>
             </div>
-            <div className="field">
-              <label>Email</label>
-              <input type="email" className="input" value={profile.email} onChange={set("email")} required />
-            </div>
-          </div>
 
-          <div className="field">
-            <label>Faculty / University</label>
-            <input
-              className="input"
-              value={profile.university}
-              onChange={set("university")}
-              placeholder="e.g. Faculty of Computers & Information"
-            />
-          </div>
-
-          <div className="grid-2">
-            <div className="field">
-              <label>Major</label>
-              <input
-                className="input"
-                value={profile.major}
-                onChange={set("major")}
-                placeholder="e.g. Computer Science"
-              />
-            </div>
-            <div className="field">
-              <label>Academic Year</label>
-              <input
-                className="input"
-                value={profile.year}
-                onChange={set("year")}
-                placeholder="e.g. Junior / Year 3"
-              />
-            </div>
-          </div>
-
-          <div className="field">
-            <label>Avatar URL (optional)</label>
-            <input
-              className="input"
-              value={profile.avatar}
-              onChange={set("avatar")}
-              placeholder="https://..."
-            />
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 8 }}>
-            <button type="submit" className="btn btn-primary">
-              <FloppyDisk size={16} weight="bold" />
-              Save Changes
-            </button>
-            {saved && (
-              <span
-                style={{
-                  color: "var(--success)",
-                  fontWeight: 600,
-                  fontSize: "0.9rem",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                }}
-              >
-                <CheckCircle size={18} weight="fill" />
-                Profile updated
-              </span>
+            {(profile.major || profile.year || profile.university) && (
+              <div className="profile-tags">
+                {profile.major && (
+                  <span className="profile-tag">
+                    <GraduationCap size={14} weight="duotone" />
+                    {profile.major}
+                  </span>
+                )}
+                {profile.year && (
+                  <span className="profile-tag">
+                    <CalendarBlank size={14} weight="duotone" />
+                    {profile.year}
+                  </span>
+                )}
+                {profile.university && (
+                  <span className="profile-tag profile-tag--full">
+                    <Buildings size={14} weight="duotone" />
+                    {profile.university}
+                  </span>
+                )}
+              </div>
             )}
+
+            <div className="profile-stats">
+              <div className="profile-stat">
+                <Books size={18} weight="duotone" className="profile-stat-icon profile-stat-icon--purple" />
+                <strong>{stats.courses}</strong>
+                <span>Courses</span>
+              </div>
+              <div className="profile-stat">
+                <ListChecks size={18} weight="duotone" className="profile-stat-icon profile-stat-icon--amber" />
+                <strong>{stats.total}</strong>
+                <span>Tasks</span>
+              </div>
+              <div className="profile-stat">
+                <Trophy size={18} weight="duotone" className="profile-stat-icon profile-stat-icon--cyan" />
+                <strong>{stats.completed}</strong>
+                <span>Done</span>
+              </div>
+            </div>
+
+            <div className="profile-completion">
+              <div className="row-between" style={{ marginBottom: 6 }}>
+                <span className="text-sm muted">Task Completion</span>
+                <span className="text-sm mono" style={{ fontWeight: 600 }}>{stats.pct}%</span>
+              </div>
+              <div className="progress-track">
+                <div
+                  className="progress-fill progress-fill--completed"
+                  style={{ width: `${stats.pct}%` }}
+                />
+              </div>
+            </div>
           </div>
-        </form>
+        </aside>
+
+        {/* Right Edit Form Column */}
+        <section className="card profile-form-card">
+          <form onSubmit={handleSave} className="profile-form">
+            <div className="profile-form-section">
+              <div className="profile-section-head">
+                <User size={18} weight="duotone" />
+                <div>
+                  <h3>Personal Information</h3>
+                  <p className="card-sub">Displayed across your dashboard and sidebar.</p>
+                </div>
+              </div>
+
+              <div className="form-grid">
+                <div className="field">
+                  <label htmlFor="profile-name">Full Name</label>
+                  <input
+                    id="profile-name"
+                    ref={nameRef}
+                    className="input"
+                    value={profile.name}
+                    onChange={set("name")}
+                    placeholder="Your full name"
+                    required
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="profile-email">Email Address</label>
+                  <input
+                    id="profile-email"
+                    type="email"
+                    className="input"
+                    value={profile.email}
+                    onChange={set("email")}
+                    placeholder="student@university.edu"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="profile-form-section">
+              <div className="profile-section-head">
+                <GraduationCap size={18} weight="duotone" />
+                <div>
+                  <h3>Academic Details</h3>
+                  <p className="card-sub">Keep your university and program info up to date.</p>
+                </div>
+              </div>
+
+              <div className="field">
+                <label htmlFor="profile-uni">Faculty / University</label>
+                <input
+                  id="profile-uni"
+                  className="input"
+                  value={profile.university}
+                  onChange={set("university")}
+                  placeholder="e.g. Faculty of Computers & Information"
+                />
+              </div>
+
+              <div className="form-grid">
+                <div className="field">
+                  <label htmlFor="profile-major">Major</label>
+                  <input
+                    id="profile-major"
+                    className="input"
+                    value={profile.major}
+                    onChange={set("major")}
+                    placeholder="e.g. Computer Science"
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="profile-year">Academic Year</label>
+                  <input
+                    id="profile-year"
+                    className="input"
+                    value={profile.year}
+                    onChange={set("year")}
+                    placeholder="e.g. Senior / Year 4"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="profile-form-section">
+              <div className="profile-section-head">
+                <ImageIcon size={18} weight="duotone" />
+                <div>
+                  <h3>Profile Photo</h3>
+                  <p className="card-sub">Paste a direct image link, or leave blank to use initials.</p>
+                </div>
+              </div>
+
+              <div className="field" style={{ marginBottom: 0 }}>
+                <label htmlFor="profile-avatar">Avatar URL (optional)</label>
+                <input
+                  id="profile-avatar"
+                  className="input"
+                  value={profile.avatar}
+                  onChange={set("avatar")}
+                  placeholder="https://example.com/photo.jpg"
+                />
+              </div>
+            </div>
+
+            <div className="profile-form-footer">
+              <div className="profile-saved-hint">
+                {saved && (
+                  <span className="profile-saved-badge">
+                    <CheckCircle size={17} weight="fill" />
+                    Changes saved
+                  </span>
+                )}
+              </div>
+              <button type="submit" className="btn btn-primary">
+                <FloppyDisk size={16} weight="bold" />
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </section>
       </div>
     </div>
   );

@@ -1,13 +1,48 @@
-import { Sun, Moon, Palette, Bell, SignOut, UserCircle } from "@phosphor-icons/react";
+import { Link } from "react-router-dom";
+import {
+  Sun,
+  Moon,
+  Palette,
+  Bell,
+  CheckCircle,
+  UserCircle,
+  ArrowRight,
+  SlidersHorizontal,
+  Database,
+} from "@phosphor-icons/react";
 import { useTheme } from "../context/ThemeContext";
-import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { usePageTitle } from "../hooks";
+
+function ThemeMockup({ mode }) {
+  const isDark = mode === "dark";
+  return (
+    <div
+      className={`theme-mockup ${isDark ? "theme-mockup--dark" : "theme-mockup--light"}`}
+      aria-hidden="true"
+    >
+      <div className="tm-sidebar">
+        <span className="tm-dot" />
+        <span className="tm-nav tm-nav--active" />
+        <span className="tm-nav" />
+        <span className="tm-nav" />
+      </div>
+      <div className="tm-main">
+        <div className="tm-topbar" />
+        <div className="tm-cards">
+          <span className="tm-card tm-card--purple" />
+          <span className="tm-card tm-card--cyan" />
+          <span className="tm-card tm-card--amber" />
+        </div>
+        <div className="tm-panel" />
+      </div>
+    </div>
+  );
+}
 
 export default function Settings() {
   usePageTitle("Settings");
   const { theme, setTheme, toggleTheme } = useTheme();
-  const { user, logout } = useAuth();
   const { showToast } = useToast();
 
   const handleSelectTheme = (next) => {
@@ -21,108 +56,129 @@ export default function Settings() {
   };
 
   return (
-    <div style={{ maxWidth: 680 }}>
+    <div className="settings-page">
       <div className="page-header">
         <div>
           <h2>Settings</h2>
-          <p>Customize how Campus Flow looks and manage your session.</p>
+          <p>Personalize your Campus Flow appearance and workspace preferences.</p>
         </div>
       </div>
 
-      {/* Appearance */}
-      <div className="card" style={{ marginBottom: 20 }}>
-        <h3 style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <Palette size={20} weight="duotone" />
-          Appearance
-        </h3>
-        <p className="card-sub" style={{ marginBottom: 16 }}>
-          Choose your preferred interface theme. Changes apply immediately and are saved automatically.
-        </p>
+      {/* Appearance Section */}
+      <section className="card settings-section">
+        <div className="settings-section-head">
+          <div className="settings-icon-box">
+            <Palette size={20} weight="duotone" />
+          </div>
+          <div>
+            <h3>Appearance</h3>
+            <p className="card-sub">
+              Pick the theme that fits your study environment. Saved automatically to this device.
+            </p>
+          </div>
+        </div>
 
-        <div className="grid-2">
+        <div className="theme-picker-grid">
           <button
             type="button"
             onClick={() => handleSelectTheme("light")}
-            className="card"
-            style={{
-              textAlign: "left",
-              cursor: "pointer",
-              border: theme === "light" ? "2px solid var(--primary)" : "1px solid var(--border)",
-              background: theme === "light" ? "var(--primary-soft)" : "var(--surface-2)",
-              padding: 16,
-            }}
+            className={`theme-option${theme === "light" ? " is-active" : ""}`}
+            aria-pressed={theme === "light"}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 600 }}>
-              <Sun size={22} weight="duotone" />
-              <span>Light Mode</span>
+            <ThemeMockup mode="light" />
+            <div className="theme-option-footer">
+              <div>
+                <div className="theme-option-title">
+                  <Sun size={18} weight="duotone" />
+                  <span>Light Mode</span>
+                </div>
+                <p className="theme-option-desc">Soft lavender workspace for bright daytime focus.</p>
+              </div>
+              {theme === "light" && (
+                <span className="theme-active-pill">
+                  <CheckCircle size={15} weight="fill" />
+                  Active
+                </span>
+              )}
             </div>
-            <p className="card-sub" style={{ marginTop: 6, fontSize: "0.84rem" }}>
-              Bright, clean workspace for daytime study.
-            </p>
           </button>
 
           <button
             type="button"
             onClick={() => handleSelectTheme("dark")}
-            className="card"
-            style={{
-              textAlign: "left",
-              cursor: "pointer",
-              border: theme === "dark" ? "2px solid var(--primary)" : "1px solid var(--border)",
-              background: theme === "dark" ? "var(--primary-soft)" : "var(--surface-2)",
-              padding: 16,
-            }}
+            className={`theme-option${theme === "dark" ? " is-active" : ""}`}
+            aria-pressed={theme === "dark"}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 600 }}>
-              <Moon size={22} weight="duotone" />
-              <span>Dark Mode</span>
+            <ThemeMockup mode="dark" />
+            <div className="theme-option-footer">
+              <div>
+                <div className="theme-option-title">
+                  <Moon size={18} weight="duotone" />
+                  <span>Dark Mode</span>
+                </div>
+                <p className="theme-option-desc">Deep purple gradient glow for late-night study.</p>
+              </div>
+              {theme === "dark" && (
+                <span className="theme-active-pill">
+                  <CheckCircle size={15} weight="fill" />
+                  Active
+                </span>
+              )}
             </div>
-            <p className="card-sub" style={{ marginTop: 6, fontSize: "0.84rem" }}>
-              Reduced glare for late-night study sessions.
-            </p>
           </button>
         </div>
-      </div>
+      </section>
 
-      {/* Notifications / Preferences */}
-      <div className="card" style={{ marginBottom: 20 }}>
-        <h3 style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <Bell size={20} weight="duotone" />
-          Notifications
-        </h3>
-        <p className="card-sub">
-          Toast feedback is enabled for task updates, course changes, and profile edits.
-        </p>
-      </div>
-
-      {/* Account Session */}
-      <div className="card">
-        <h3 style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <UserCircle size={20} weight="duotone" />
-          Account Session
-        </h3>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: 12,
-            flexWrap: "wrap",
-            marginTop: 10,
-          }}
-        >
-          <div>
-            <div style={{ fontWeight: 600 }}>{user?.name || "Student"}</div>
-            <div className="card-sub">{user?.email || "Signed in"}</div>
+      {/* Workspace Preferences */}
+      <section className="card settings-section">
+        <div className="settings-section-head">
+          <div className="settings-icon-box settings-icon-box--cyan">
+            <SlidersHorizontal size={20} weight="duotone" />
           </div>
-          {logout && (
-            <button type="button" className="btn btn-outline" onClick={logout}>
-              <SignOut size={16} weight="bold" />
-              Sign Out
-            </button>
-          )}
+          <div>
+            <h3>Workspace Preferences</h3>
+            <p className="card-sub">Current system defaults active across Campus Flow.</p>
+          </div>
         </div>
-      </div>
+
+        <div className="settings-row-list">
+          <div className="settings-row">
+            <div className="settings-row-info">
+              <Bell size={18} weight="duotone" />
+              <div>
+                <div className="settings-row-title">Toast Notifications</div>
+                <div className="settings-row-sub">Alerts for task, course, and profile changes</div>
+              </div>
+            </div>
+            <span className="badge badge-success">Enabled</span>
+          </div>
+
+          <div className="settings-row">
+            <div className="settings-row-info">
+              <Database size={18} weight="duotone" />
+              <div>
+                <div className="settings-row-title">Auto-Save Preferences</div>
+                <div className="settings-row-sub">Theme and profile persist in local storage</div>
+              </div>
+            </div>
+            <span className="badge badge-primary">Active</span>
+          </div>
+
+          <div className="settings-row">
+            <div className="settings-row-info">
+              <UserCircle size={18} weight="duotone" />
+              <div>
+                <div className="settings-row-title">Student Profile</div>
+                <div className="settings-row-sub">Update your name, major, year, and avatar</div>
+              </div>
+            </div>
+            <Link to="/profile" className="btn btn-outline btn-sm">
+              Edit
+              <ArrowRight size={14} weight="bold" />
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
